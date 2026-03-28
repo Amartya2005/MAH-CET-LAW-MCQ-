@@ -1,0 +1,1941 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>MAH CET Law Mock Exam</title>
+        <style>
+            :root {
+                --bg-primary: #21051a;
+                --bg-secondary: #4a1337;
+                --panel: rgba(61, 13, 43, 0.76);
+                --panel-strong: rgba(94, 20, 64, 0.94);
+                --border: rgba(255, 228, 241, 0.15);
+                --text-primary: #fff5fb;
+                --text-secondary: #efc3d7;
+                --accent: #ff9aca;
+                --accent-strong: #ff64b0;
+                --warning: #ffd166;
+                --danger: #ff7b9e;
+                --success: #78f3ad;
+                --gold: #ffd75e;
+                --shadow: 0 24px 60px rgba(20, 2, 14, 0.38);
+                --radius-xl: 28px;
+                --radius-lg: 18px;
+                --radius-md: 14px;
+                --transition: 220ms ease;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                min-height: 100vh;
+                font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+                color: var(--text-primary);
+                background:
+                    radial-gradient(
+                        circle at top left,
+                        rgba(255, 154, 202, 0.28),
+                        transparent 30%
+                    ),
+                    radial-gradient(
+                        circle at 85% 15%,
+                        rgba(255, 215, 94, 0.16),
+                        transparent 24%
+                    ),
+                    radial-gradient(
+                        circle at 80% 85%,
+                        rgba(255, 100, 176, 0.18),
+                        transparent 28%
+                    ),
+                    linear-gradient(
+                        145deg,
+                        #180210 0%,
+                        #341028 44%,
+                        #69254c 100%
+                    );
+                overflow-x: hidden;
+            }
+
+            body.quiz-open {
+                overflow: hidden;
+            }
+
+            body::before,
+            body::after {
+                content: "";
+                position: fixed;
+                inset: auto;
+                width: 340px;
+                height: 340px;
+                border-radius: 50%;
+                filter: blur(90px);
+                z-index: -1;
+                pointer-events: none;
+            }
+
+            body::before {
+                top: -80px;
+                left: -40px;
+                background: rgba(255, 154, 202, 0.18);
+            }
+
+            body::after {
+                right: -60px;
+                bottom: -100px;
+                background: rgba(255, 100, 176, 0.18);
+            }
+
+            .bg-buzz {
+                position: fixed;
+                inset: 0;
+                pointer-events: none;
+                overflow: hidden;
+                z-index: 0;
+            }
+
+            .bg-buzz span {
+                position: absolute;
+                color: rgba(255, 215, 94, 0.24);
+                font-family:
+                    "Brush Script MT", "Segoe Script", "Lucida Handwriting",
+                    cursive;
+                font-size: clamp(2.6rem, 7vw, 6rem);
+                font-weight: 700;
+                letter-spacing: 0.03em;
+                text-shadow:
+                    0 0 18px rgba(255, 215, 94, 0.18),
+                    0 0 38px rgba(255, 215, 94, 0.12);
+                white-space: nowrap;
+                user-select: none;
+                transform: rotate(-12deg);
+            }
+
+            .bg-buzz span:nth-child(2n) {
+                transform: rotate(10deg);
+                color: rgba(255, 215, 94, 0.18);
+            }
+
+            .app-shell {
+                width: min(1100px, calc(100% - 32px));
+                margin: 28px auto;
+                padding: 18px;
+                position: relative;
+                z-index: 1;
+            }
+
+            .screen {
+                display: none;
+                animation: screenIn 420ms ease;
+            }
+
+            .screen.active {
+                display: block;
+            }
+
+            .landing-screen {
+                position: relative;
+            }
+
+            .landing-screen::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                border-radius: 32px;
+                background:
+                    radial-gradient(
+                        circle at 12% 18%,
+                        rgba(255, 234, 244, 0.16),
+                        transparent 24%
+                    ),
+                    linear-gradient(
+                        140deg,
+                        rgba(255, 255, 255, 0.04),
+                        rgba(255, 255, 255, 0.01)
+                    );
+                pointer-events: none;
+            }
+
+            .quiz-screen {
+                position: fixed;
+                inset: 0;
+                width: 100vw;
+                min-height: 100vh;
+                overflow-y: auto;
+                z-index: 30;
+                padding: 28px 16px;
+                border-radius: 32px;
+                background: linear-gradient(
+                    180deg,
+                    rgba(21, 3, 15, 0.94),
+                    rgba(63, 15, 45, 0.96)
+                );
+                border: 0;
+                animation: quizPop 360ms ease;
+            }
+
+            .quiz-screen .quiz-layout {
+                width: min(1180px, calc(100% - 8px));
+                margin: 0 auto;
+            }
+
+            .card {
+                background: var(--panel);
+                border: 1px solid var(--border);
+                border-radius: var(--radius-xl);
+                box-shadow: var(--shadow);
+                backdrop-filter: blur(16px);
+            }
+
+            .landing {
+                min-height: calc(100vh - 92px);
+                display: grid;
+                place-items: center;
+            }
+
+            .hero-card {
+                padding: 44px;
+                display: grid;
+                gap: 24px;
+                overflow: hidden;
+                position: relative;
+                min-height: 620px;
+                align-content: center;
+                background: linear-gradient(
+                    135deg,
+                    rgba(96, 20, 65, 0.94),
+                    rgba(45, 9, 30, 0.92)
+                );
+            }
+
+            .hero-card::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(
+                    135deg,
+                    rgba(255, 154, 202, 0.16),
+                    transparent 40%,
+                    rgba(255, 215, 94, 0.12)
+                );
+                pointer-events: none;
+            }
+
+            .hero-card::after {
+                content: "";
+                position: absolute;
+                width: 320px;
+                height: 320px;
+                top: -70px;
+                right: -90px;
+                border-radius: 50%;
+                background: radial-gradient(
+                    circle,
+                    rgba(255, 255, 255, 0.16),
+                    transparent 62%
+                );
+                pointer-events: none;
+            }
+
+            .eyebrow {
+                display: inline-flex;
+                width: fit-content;
+                padding: 8px 14px;
+                border-radius: 999px;
+                background: rgba(255, 154, 202, 0.15);
+                border: 1px solid rgba(255, 154, 202, 0.22);
+                color: var(--accent);
+                font-size: 0.85rem;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+            }
+
+            h1,
+            h2,
+            h3,
+            p {
+                margin: 0;
+            }
+
+            .hero-title {
+                font-size: clamp(2.2rem, 6vw, 4.8rem);
+                line-height: 0.98;
+                letter-spacing: -0.04em;
+                max-width: 10ch;
+            }
+
+            .hero-subtitle {
+                max-width: 60ch;
+                color: var(--text-secondary);
+                font-size: 1.05rem;
+                line-height: 1.7;
+            }
+
+            .hero-meta {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 14px;
+            }
+
+            .meta-box {
+                padding: 18px;
+                border-radius: var(--radius-lg);
+                background: rgba(255, 255, 255, 0.04);
+                border: 1px solid rgba(255, 255, 255, 0.06);
+            }
+
+            .meta-label {
+                display: block;
+                font-size: 0.8rem;
+                color: var(--text-secondary);
+                margin-bottom: 8px;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+            }
+
+            .meta-value {
+                font-size: 1.15rem;
+                font-weight: 700;
+            }
+
+            .exam-brief {
+                display: grid;
+                grid-template-columns: 1.15fr 0.85fr;
+                gap: 16px;
+            }
+
+            .brief-card {
+                padding: 18px;
+                border-radius: var(--radius-lg);
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .brief-card h3 {
+                margin: 0 0 12px;
+                font-size: 1rem;
+            }
+
+            .brief-card p {
+                color: var(--text-secondary);
+                line-height: 1.65;
+            }
+
+            .brief-list {
+                display: grid;
+                gap: 10px;
+                color: var(--text-secondary);
+            }
+
+            .button-row {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 14px;
+                align-items: center;
+            }
+
+            button {
+                border: 0;
+                cursor: pointer;
+                font: inherit;
+                transition:
+                    transform var(--transition),
+                    opacity var(--transition),
+                    background var(--transition),
+                    border-color var(--transition);
+            }
+
+            button:hover:not(:disabled) {
+                transform: translateY(-1px);
+            }
+
+            button:disabled {
+                cursor: not-allowed;
+                opacity: 0.45;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                padding: 14px 24px;
+                border-radius: 999px;
+                font-weight: 700;
+                letter-spacing: 0.01em;
+            }
+
+            .btn-primary {
+                color: #2a071b;
+                background: linear-gradient(135deg, #ffadd4, #ff64b0);
+                box-shadow: 0 12px 32px rgba(255, 100, 176, 0.34);
+            }
+
+            .btn-secondary {
+                color: var(--text-primary);
+                background: rgba(255, 255, 255, 0.06);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .quiz-layout {
+                display: grid;
+                grid-template-columns: 300px minmax(0, 1fr);
+                gap: 22px;
+                align-items: start;
+            }
+
+            .sidebar,
+            .quiz-card,
+            .result-card {
+                padding: 24px;
+            }
+
+            .sidebar {
+                display: grid;
+                gap: 18px;
+                position: sticky;
+                top: 28px;
+                background: rgba(43, 9, 29, 0.9);
+            }
+
+            .sidebar-block {
+                padding: 18px;
+                border-radius: var(--radius-lg);
+                background: rgba(255, 255, 255, 0.04);
+                border: 1px solid rgba(255, 255, 255, 0.07);
+            }
+
+            .sidebar-title {
+                font-size: 0.85rem;
+                color: var(--text-secondary);
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                margin-bottom: 10px;
+            }
+
+            .timer {
+                font-size: clamp(1.8rem, 4vw, 2.4rem);
+                font-weight: 800;
+                letter-spacing: 0.04em;
+            }
+
+            .timer.warning {
+                color: var(--warning);
+            }
+
+            .warning-banner {
+                display: none;
+                margin-top: 12px;
+                padding: 10px 12px;
+                border-radius: 12px;
+                background: rgba(251, 191, 36, 0.12);
+                border: 1px solid rgba(251, 191, 36, 0.22);
+                color: #fde68a;
+                font-size: 0.95rem;
+            }
+
+            .warning-banner.active {
+                display: block;
+            }
+
+            .score-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .score-pill {
+                padding: 14px;
+                border-radius: 16px;
+                text-align: center;
+                background: rgba(255, 255, 255, 0.04);
+                border: 1px solid rgba(255, 255, 255, 0.07);
+            }
+
+            .score-pill strong {
+                display: block;
+                font-size: 1.2rem;
+                margin-bottom: 4px;
+            }
+
+            .progress-wrap {
+                display: grid;
+                gap: 10px;
+            }
+
+            .progress-bar {
+                width: 100%;
+                height: 10px;
+                border-radius: 999px;
+                overflow: hidden;
+                background: rgba(255, 255, 255, 0.08);
+            }
+
+            .progress-fill {
+                height: 100%;
+                width: 0;
+                background: linear-gradient(90deg, #ffadd4, #ff64b0);
+                transition: width 260ms ease;
+            }
+
+            .quiz-card {
+                display: grid;
+                gap: 22px;
+                background: rgba(92, 21, 63, 0.84);
+            }
+
+            .quiz-topbar {
+                display: flex;
+                justify-content: space-between;
+                gap: 16px;
+                align-items: center;
+                flex-wrap: wrap;
+            }
+
+            .question-badge {
+                display: inline-flex;
+                padding: 8px 14px;
+                border-radius: 999px;
+                background: rgba(255, 154, 202, 0.16);
+                border: 1px solid rgba(255, 154, 202, 0.2);
+                color: #ffe3f1;
+                font-size: 0.9rem;
+            }
+
+            .question-title {
+                font-size: clamp(1.35rem, 4vw, 1.9rem);
+                line-height: 1.4;
+                white-space: pre-line;
+                padding-bottom: 10px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .options-grid {
+                display: grid;
+                gap: 14px;
+            }
+
+            .option-btn {
+                width: 100%;
+                padding: 18px 18px 18px 56px;
+                text-align: left;
+                position: relative;
+                border-radius: var(--radius-md);
+                color: var(--text-primary);
+                background: rgba(255, 255, 255, 0.04);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .option-btn::before {
+                content: attr(data-letter);
+                position: absolute;
+                left: 18px;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 28px;
+                height: 28px;
+                border-radius: 50%;
+                display: grid;
+                place-items: center;
+                background: rgba(255, 255, 255, 0.08);
+                color: var(--text-secondary);
+                font-weight: 700;
+                transition:
+                    background var(--transition),
+                    color var(--transition);
+            }
+
+            .option-btn:hover:not(:disabled) {
+                border-color: rgba(255, 154, 202, 0.36);
+                background: rgba(255, 154, 202, 0.1);
+            }
+
+            .option-btn.selected {
+                border-color: rgba(255, 154, 202, 0.42);
+                background: rgba(255, 154, 202, 0.16);
+            }
+
+            .option-btn.selected::before {
+                background: rgba(255, 154, 202, 0.28);
+                color: #fff3f9;
+            }
+
+            .option-btn.correct {
+                border-color: rgba(52, 211, 153, 0.45);
+                background: rgba(52, 211, 153, 0.14);
+            }
+
+            .option-btn.correct::before {
+                background: rgba(52, 211, 153, 0.22);
+                color: #d1fae5;
+            }
+
+            .option-btn.wrong {
+                border-color: rgba(251, 113, 133, 0.42);
+                background: rgba(251, 113, 133, 0.14);
+            }
+
+            .option-btn.wrong::before {
+                background: rgba(251, 113, 133, 0.22);
+                color: #ffe4e6;
+            }
+
+            .feedback-panel {
+                display: none;
+                padding: 18px;
+                border-radius: var(--radius-lg);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                background: rgba(255, 255, 255, 0.04);
+                gap: 10px;
+            }
+
+            .feedback-panel.active {
+                display: grid;
+                animation: feedbackIn 320ms ease;
+            }
+
+            .feedback-status {
+                font-weight: 700;
+            }
+
+            .feedback-status.correct-text {
+                color: var(--success);
+            }
+
+            .feedback-status.wrong-text {
+                color: var(--danger);
+            }
+
+            .feedback-text {
+                color: var(--text-secondary);
+                line-height: 1.65;
+            }
+
+            .options-wrap {
+                position: relative;
+            }
+
+            .bee-layer {
+                position: fixed;
+                inset: 0;
+                pointer-events: none;
+                overflow: hidden;
+                z-index: 100;
+            }
+
+            .correct-flash-overlay {
+                position: fixed;
+                inset: 0;
+                display: grid;
+                place-items: center;
+                pointer-events: none;
+                opacity: 0;
+                visibility: hidden;
+                z-index: 1400;
+                transition:
+                    opacity 180ms ease,
+                    visibility 0s linear 180ms;
+            }
+
+            .correct-flash-overlay.active {
+                visibility: visible;
+                transition: opacity 180ms ease;
+            }
+
+            .correct-flash-overlay.is-visible {
+                opacity: 1;
+            }
+
+            .correct-flash-image {
+                width: clamp(220px, 60vw, 460px);
+                max-width: calc(100vw - 28px);
+                height: auto;
+                display: block;
+                transform: scale(0.96);
+                transition: transform 180ms ease;
+            }
+
+            .correct-flash-overlay.is-visible .correct-flash-image {
+                transform: scale(1);
+            }
+
+            .bee {
+                position: absolute;
+                width: 18px;
+                height: 12px;
+                opacity: 0;
+                animation: beeFloat 3.2s ease-out forwards;
+                filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.16));
+            }
+
+            .bee::before,
+            .bee::after {
+                content: "";
+                position: absolute;
+            }
+
+            .bee::before {
+                inset: 2px 0 0;
+                border-radius: 999px;
+                background: linear-gradient(
+                    90deg,
+                    #1d1422 0 18%,
+                    var(--gold) 18% 38%,
+                    #1d1422 38% 56%,
+                    var(--gold) 56% 76%,
+                    #1d1422 76% 100%
+                );
+            }
+
+            .bee::after {
+                width: 8px;
+                height: 8px;
+                top: -4px;
+                left: 4px;
+                border-radius: 50% 50% 0 50%;
+                background: rgba(255, 255, 255, 0.72);
+                box-shadow: 6px 2px 0 rgba(255, 255, 255, 0.56);
+                transform: rotate(-18deg);
+            }
+
+            .nav-row {
+                display: flex;
+                justify-content: space-between;
+                gap: 14px;
+                flex-wrap: wrap;
+            }
+
+            .result-card {
+                max-width: 760px;
+                margin: 0 auto;
+                display: grid;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .result-grid {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 14px;
+            }
+
+            .analysis-grid {
+                display: grid;
+                grid-template-columns: 1.15fr 0.85fr;
+                gap: 16px;
+                text-align: left;
+            }
+
+            .analysis-card {
+                padding: 20px;
+                border-radius: var(--radius-lg);
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .analysis-card h3 {
+                margin-bottom: 14px;
+                font-size: 1rem;
+            }
+
+            .analysis-list {
+                display: grid;
+                gap: 12px;
+            }
+
+            .analysis-row {
+                display: grid;
+                gap: 8px;
+            }
+
+            .analysis-head {
+                display: flex;
+                justify-content: space-between;
+                gap: 12px;
+                font-size: 0.95rem;
+            }
+
+            .mini-bar {
+                width: 100%;
+                height: 8px;
+                border-radius: 999px;
+                overflow: hidden;
+                background: rgba(255, 255, 255, 0.08);
+            }
+
+            .mini-bar-fill {
+                height: 100%;
+                border-radius: 999px;
+                background: linear-gradient(90deg, #ffadd4, #ff64b0);
+            }
+
+            .stat-stack {
+                display: grid;
+                gap: 12px;
+            }
+
+            .stat-chip {
+                padding: 14px 16px;
+                border-radius: 16px;
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                display: flex;
+                justify-content: space-between;
+                gap: 12px;
+                align-items: center;
+            }
+
+            .result-box {
+                padding: 20px;
+                border-radius: var(--radius-lg);
+                background: rgba(255, 255, 255, 0.04);
+                border: 1px solid rgba(255, 255, 255, 0.07);
+            }
+
+            .result-box strong {
+                display: block;
+                font-size: 1.75rem;
+                margin-bottom: 6px;
+            }
+
+            .muted {
+                color: var(--text-secondary);
+            }
+
+            @keyframes screenIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(16px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            @keyframes feedbackIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(8px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            @keyframes beeFloat {
+                0% {
+                    opacity: 0;
+                    transform: translate(0, 18px) scale(0.7) rotate(0deg);
+                }
+                10% {
+                    opacity: 1;
+                }
+                55% {
+                    opacity: 1;
+                }
+                100% {
+                    opacity: 0;
+                    transform: translate(
+                            var(--drift-x, 10px),
+                            var(--drift-y, -70px)
+                        )
+                        scale(1.06) rotate(18deg);
+                }
+            }
+
+            @keyframes quizPop {
+                from {
+                    opacity: 0;
+                    transform: scale(0.97) translateY(18px);
+                }
+                to {
+                    opacity: 1;
+                    transform: scale(1) translateY(0);
+                }
+            }
+
+            @media (max-width: 900px) {
+                .quiz-layout {
+                    grid-template-columns: 1fr;
+                }
+
+                .sidebar {
+                    position: static;
+                    order: 2;
+                }
+
+                .quiz-card {
+                    order: 1;
+                }
+            }
+
+            @media (max-width: 680px) {
+                .app-shell {
+                    width: min(100% - 20px, 1100px);
+                    margin: 12px auto 24px;
+                    padding: 8px;
+                }
+
+                .hero-card,
+                .sidebar,
+                .quiz-card,
+                .result-card {
+                    padding: 18px;
+                }
+
+                .hero-meta,
+                .exam-brief,
+                .result-grid,
+                .analysis-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .score-grid {
+                    grid-template-columns: 1fr 1fr;
+                }
+
+                .nav-row,
+                .quiz-topbar,
+                .button-row {
+                    flex-direction: column;
+                    align-items: stretch;
+                }
+
+                .btn-primary,
+                .btn-secondary {
+                    width: 100%;
+                }
+
+                .option-btn {
+                    padding-left: 50px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <main class="app-shell">
+            <section
+                id="landing-screen"
+                class="screen active landing landing-screen"
+            >
+                <div class="hero-card card">
+                    <span class="eyebrow">MAH CET Law Mock Test</span>
+                    <h1 class="hero-title">
+                        MAH CET Law mock exam with the real marking scheme.
+                    </h1>
+                    <p class="hero-subtitle">
+                        Built for 3-Year and 5-Year LLB aspirants with the
+                        official 120-minute format, 4-option MCQs, no negative
+                        marking, and score calculation based only on correct
+                        answers.
+                    </p>
+
+                    <div class="hero-meta">
+                        <div class="meta-box">
+                            <span class="meta-label">Official Pattern</span>
+                            <span class="meta-value">120 Q / 120 Marks</span>
+                        </div>
+                        <div class="meta-box">
+                            <span class="meta-label">Duration</span>
+                            <span class="meta-value">120 Minutes</span>
+                        </div>
+                        <div class="meta-box">
+                            <span class="meta-label">Marking</span>
+                            <span class="meta-value">+1, No Negative</span>
+                        </div>
+                    </div>
+
+                    <div class="exam-brief">
+                        <div class="brief-card">
+                            <h3>Marking Scheme</h3>
+                            <div class="brief-list">
+                                <span>Correct answer: +1 mark</span>
+                                <span>Wrong answer: 0 mark</span>
+                                <span>Unattempted: 0 mark</span>
+                                <span>Final score = total correct answers</span>
+                            </div>
+                        </div>
+                        <div class="brief-card">
+                            <h3>Strategy Tip</h3>
+                            <p>
+                                There is no negative marking in MAH CET Law, so
+                                it is always better to attempt every question
+                                and use elimination when you are unsure.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="exam-brief">
+                        <div class="brief-card">
+                            <h3>5-Year LLB Weightage</h3>
+                            <div class="brief-list">
+                                <span
+                                    >Legal Aptitude & Legal Reasoning: 32</span
+                                >
+                                <span>Logical & Analytical Reasoning: 32</span>
+                                <span
+                                    >General Knowledge & Current Affairs:
+                                    24</span
+                                >
+                                <span>English Language: 24</span>
+                                <span>Basic Mathematics: 8</span>
+                            </div>
+                        </div>
+                        <div class="brief-card">
+                            <h3>3-Year LLB Weightage</h3>
+                            <div class="brief-list">
+                                <span
+                                    >Legal Aptitude & Legal Reasoning:
+                                    30-32</span
+                                >
+                                <span
+                                    >Logical & Analytical Reasoning: 30-32</span
+                                >
+                                <span
+                                    >General Knowledge & Current Affairs:
+                                    24-30</span
+                                >
+                                <span>English Language: 30-40</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="button-row">
+                        <button id="start-btn" class="btn-primary">
+                            Start Quiz
+                        </button>
+                        <button
+                            id="restart-from-landing-btn"
+                            class="btn-secondary"
+                        >
+                            Reset Demo State
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="quiz-screen" class="screen quiz-screen">
+                <div class="quiz-layout">
+                    <aside class="sidebar card">
+                        <div class="sidebar-block">
+                            <div class="sidebar-title">Timer</div>
+                            <div id="timer" class="timer">02:00:00</div>
+                            <div id="warning-banner" class="warning-banner">
+                                Only 10 minutes remain. Review carefully.
+                            </div>
+                        </div>
+
+                        <div class="sidebar-block">
+                            <div class="sidebar-title">Progress</div>
+                            <div id="progress-label" class="muted">
+                                Question 1 of 1
+                            </div>
+                            <div class="progress-wrap">
+                                <div class="progress-bar">
+                                    <div
+                                        id="progress-fill"
+                                        class="progress-fill"
+                                    ></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-block">
+                            <div class="sidebar-title">Current Score</div>
+                            <div class="score-grid">
+                                <div class="score-pill">
+                                    <strong id="correct-count">0</strong>
+                                    <span class="muted">Score (+1 each)</span>
+                                </div>
+                                <div class="score-pill">
+                                    <strong id="wrong-count">0</strong>
+                                    <span class="muted">Wrong (0 penalty)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="button-row">
+                            <button id="restart-btn" class="btn-secondary">
+                                Restart Quiz
+                            </button>
+                            <button id="submit-btn" class="btn-primary">
+                                Submit Quiz
+                            </button>
+                        </div>
+                    </aside>
+
+                    <section class="quiz-card card">
+                        <div class="quiz-topbar">
+                            <span id="question-badge" class="question-badge"
+                                >Question 1</span
+                            >
+                            <span class="muted"
+                                >MAH CET Law Practice Interface</span
+                            >
+                        </div>
+
+                        <h2 id="question-text" class="question-title"></h2>
+
+                        <div class="options-wrap">
+                            <div
+                                id="bee-layer"
+                                class="bee-layer"
+                                aria-hidden="true"
+                            ></div>
+                            <div
+                                id="options-container"
+                                class="options-grid"
+                            ></div>
+                        </div>
+
+                        <div id="feedback-panel" class="feedback-panel">
+                            <div
+                                id="feedback-status"
+                                class="feedback-status"
+                            ></div>
+                            <div
+                                id="feedback-correct"
+                                class="feedback-text"
+                            ></div>
+                            <div
+                                id="feedback-explanation"
+                                class="feedback-text"
+                            ></div>
+                        </div>
+
+                        <div class="nav-row">
+                            <button id="prev-btn" class="btn-secondary">
+                                Previous
+                            </button>
+                            <button id="next-btn" class="btn-primary">
+                                Next
+                            </button>
+                        </div>
+                    </section>
+                </div>
+            </section>
+
+            <section id="result-screen" class="screen">
+                <div class="result-card card">
+                    <span class="eyebrow">Quiz Complete</span>
+                    <h2>Your mock exam summary</h2>
+                    <p class="muted">
+                        MAH CET Law has no negative marking. Your final score
+                        below is based only on correct answers.
+                    </p>
+
+                    <div class="result-grid">
+                        <div class="result-box">
+                            <strong id="result-score">0</strong>
+                            <span class="muted">Final Score</span>
+                        </div>
+                        <div class="result-box">
+                            <strong id="result-wrong">0</strong>
+                            <span class="muted">Wrong (No Deduction)</span>
+                        </div>
+                        <div class="result-box">
+                            <strong id="result-percentage">0%</strong>
+                            <span class="muted">Percentage</span>
+                        </div>
+                    </div>
+
+                    <div class="analysis-grid">
+                        <div class="analysis-card">
+                            <h3>Section Analysis</h3>
+                            <div id="analysis-list" class="analysis-list"></div>
+                        </div>
+                        <div class="analysis-card">
+                            <h3>Attempt Analysis</h3>
+                            <div class="stat-stack">
+                                <div class="stat-chip">
+                                    <span class="muted">Attempted</span>
+                                    <strong id="attempted-count">0</strong>
+                                </div>
+                                <div class="stat-chip">
+                                    <span class="muted">Unattempted</span>
+                                    <strong id="unattempted-count">0</strong>
+                                </div>
+                                <div class="stat-chip">
+                                    <span class="muted">Accuracy</span>
+                                    <strong id="accuracy-rate">0%</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="button-row" style="justify-content: center">
+                        <button id="restart-result-btn" class="btn-primary">
+                            Restart Quiz
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div
+            id="correct-flash-overlay"
+            class="correct-flash-overlay"
+            aria-hidden="true"
+        >
+            <img
+                id="correct-flash-image"
+                class="correct-flash-image"
+                src="1000100578.jpg"
+                alt="Correct answer reward"
+            />
+        </div>
+
+        <script>
+            /*
+      Add real MAH CET Law questions inside this array.
+      Each question object should follow the same structure:
+
+      {
+        question: "Your question text here",
+        options: ["Option A", "Option B", "Option C", "Option D"],
+        correctAnswer: 0, // Index of the correct option: 0, 1, 2, or 3
+        explanation: "Short explanation shown after selection"
+      }
+
+      You can append more objects without changing the quiz logic below.
+    */
+            const questions = [
+                {
+                    question:
+                        "Q1. Legal Aptitude & Legal Reasoning\nPrinciple: Under the Indian Contract Act, 1872, a contract induced by coercion is voidable at the option of the party coerced, but if the coerced party affirms the contract after the coercion ceases, it becomes enforceable.\nFacts: Rajesh, under threat of physical harm from his business rival, signed a partnership deed transferring 60% of his shares to the rival. Two months later, after the rival moved abroad and the threat ended, Rajesh continued to operate the partnership without protest for six months.",
+                    options: [
+                        "The contract is void ab initio and cannot be enforced.",
+                        "The contract is valid as Rajesh had a duty to report the threat immediately.",
+                        "The contract is voidable, but Rajesh's continued operation amounts to affirmation, making it enforceable.",
+                        "The contract is illegal and attracts criminal liability only.",
+                    ],
+                    correctAnswer: 2,
+                    explanation:
+                        "Affirmation after coercion ceases validates the contract under Section 19 of the Indian Contract Act, 1872.",
+                },
+                {
+                    question:
+                        "Q2. Legal Aptitude & Legal Reasoning\nPrinciple: Article 21 of the Constitution guarantees the right to life and personal liberty, which includes the right to privacy and dignity. Any state action infringing this must pass the test of proportionality.\nFacts: A state government enacts a law mandating compulsory installation of GPS trackers in all private vehicles to curb crime, without any opt-out or judicial oversight.",
+                    options: [
+                        "The law is valid as public safety overrides individual rights.",
+                        "The law is valid only for commercial vehicles.",
+                        "The law can be challenged only after implementation.",
+                        "The law is unconstitutional as it fails the proportionality test under Article 21.",
+                    ],
+                    correctAnswer: 3,
+                    explanation:
+                        "Compulsory tracking without safeguards violates the right to privacy, as articulated in K.S. Puttaswamy, because it is disproportionate.",
+                },
+                {
+                    question:
+                        "Q3. Legal Aptitude & Legal Reasoning\nPrinciple: Under the Indian Penal Code, 1860, abetment requires active instigation or intentional aiding; mere presence at the scene is insufficient unless there is a common intention.\nFacts: During a heated argument, A shouts 'teach him a lesson' to B and C, who then assault D. A remains seated and does not participate further.",
+                    options: [
+                        "A is guilty of abetment by instigation.",
+                        "A is not guilty of abetment as mere words without further act do not constitute instigation.",
+                        "A is guilty of common intention under Section 34 IPC.",
+                        "A is guilty only of criminal intimidation.",
+                    ],
+                    correctAnswer: 0,
+                    explanation:
+                        "The words amount to instigation under Section 107 IPC, making A liable for abetment.",
+                },
+                {
+                    question:
+                        "Q4. Legal Aptitude & Legal Reasoning\nPrinciple: The Hindu Succession Act, 1956, applies to Hindus, Sikhs, Jains and Buddhists but not to members of Scheduled Tribes unless notified.\nFacts: A tribal woman from a notified Scheduled Tribe in Tripura dies intestate, leaving property. Her children claim equal shares under HSA.",
+                    options: [
+                        "The children inherit equally under HSA.",
+                        "HSA does not apply; tribal customary law governs inheritance.",
+                        "Only sons inherit as per tribal custom.",
+                        "The property escheats to the State.",
+                    ],
+                    correctAnswer: 1,
+                    explanation:
+                        "HSA is inapplicable to Scheduled Tribes unless it is specifically extended by notification.",
+                },
+                {
+                    question:
+                        "Q5. Legal Aptitude & Legal Reasoning\nPrinciple: In tort law, the doctrine of res ipsa loquitur applies when the accident is of a type that does not occur without negligence and the defendant had control over the instrumentality.\nFacts: A passenger bus overturns on a straight road with no external obstruction, injuring passengers. The driver claims mechanical failure.",
+                    options: [
+                        "Res ipsa loquitur does not apply as mechanical failure is a defence.",
+                        "Passengers must prove specific negligence.",
+                        "Res ipsa loquitur applies, shifting burden of proof to the bus owner.",
+                        "The doctrine applies only to railways.",
+                    ],
+                    correctAnswer: 2,
+                    explanation:
+                        "Overturning on a straight road without external cause prima facie indicates negligence by the owner or driver.",
+                },
+                {
+                    question:
+                        "Q6. Legal Aptitude & Legal Reasoning\nPrinciple: Under the Specific Relief Act, 1963, specific performance cannot be granted for contracts involving personal services or where monetary compensation is adequate.\nFacts: A famous singer cancels a concert contract two days before the event, offering to refund the advance plus 50% damages. The organiser sues for specific performance.",
+                    options: [
+                        "Specific performance is grantable as the singer is unique.",
+                        "The court can order injunction only.",
+                        "The contract is void for uncertainty.",
+                        "Specific performance is refused; damages are adequate remedy.",
+                    ],
+                    correctAnswer: 3,
+                    explanation:
+                        "Personal service contracts are not specifically enforceable under Section 14 of the Specific Relief Act.",
+                },
+                {
+                    question:
+                        "Q7. Legal Aptitude & Legal Reasoning\nPrinciple: The doctrine of promissory estoppel prevents the promisor from going back on a promise if the promisee has acted to their detriment relying on it.\nFacts: The government announces a subsidy scheme for EV manufacturers via press note. A company invests Rs. 500 crore based on it. Later, the scheme is withdrawn before notification.",
+                    options: [
+                        "Promissory estoppel applies; government is bound.",
+                        "Promissory estoppel does not apply as no formal notification.",
+                        "Estoppel applies only against private parties.",
+                        "The company can claim only refund of investment.",
+                    ],
+                    correctAnswer: 0,
+                    explanation:
+                        "Reliance on the promise can attract promissory estoppel against the government on the Motilal Padampat principle.",
+                },
+                {
+                    question:
+                        "Q8. Legal Aptitude & Legal Reasoning\nPrinciple: Article 19(1)(a) guarantees freedom of speech and expression, subject to reasonable restrictions under Article 19(2).\nFacts: A social media platform blocks a user's account permanently for criticising government policy without providing any hearing.",
+                    options: [
+                        "The platform's action is valid as it is a private entity.",
+                        "Article 19 does not apply to social media.",
+                        "The action violates Article 19(1)(a) as it amounts to state-like censorship without hearing.",
+                        "The user has no remedy.",
+                    ],
+                    correctAnswer: 2,
+                    explanation:
+                        "The intended reasoning is that large platforms performing public functions must follow natural justice before blocking.",
+                },
+                {
+                    question:
+                        "Q9. General Knowledge & Current Affairs\nWhich of the following correctly describes the major GDP revision announced by the Government of India in March 2026?",
+                    options: [
+                        "Base year shifted to 2011-12 with no methodological changes.",
+                        "GDP series frozen due to data discrepancies.",
+                        "Base year changed to 2020-21 only for pandemic adjustment.",
+                        "Base year revised after 11 years incorporating new data sources and methodological upgrades.",
+                    ],
+                    correctAnswer: 3,
+                    explanation:
+                        "The intended answer is that the GDP series revision incorporated a new base year, new data sources, and methodological upgrades.",
+                },
+                {
+                    question:
+                        "Q10. General Knowledge & Current Affairs\nNITI Aayog launched India's first State Innovation Mission (SIM) in March 2026 under Atal Innovation Mission 2.0. In which state was it launched?",
+                    options: [
+                        "Tripura",
+                        "Gujarat",
+                        "Maharashtra",
+                        "Tamil Nadu",
+                    ],
+                    correctAnswer: 0,
+                    explanation: "The intended answer is Tripura.",
+                },
+                {
+                    question:
+                        "Q11. General Knowledge & Current Affairs\nWho were the chief guests for India's 77th Republic Day celebrations on 26 January 2026?",
+                    options: [
+                        "Leaders of USA and UK",
+                        "Prime Minister of Japan and South Korea",
+                        "Presidents of European Council and European Commission (Antonio Costa and Ursula von der Leyen)",
+                        "UN Secretary-General and World Bank President",
+                    ],
+                    correctAnswer: 2,
+                    explanation:
+                        "The intended answer identifies Antonio Costa and Ursula von der Leyen as the chief guests.",
+                },
+                {
+                    question:
+                        "Q12. General Knowledge & Current Affairs\nThe 2026 ICC Men's T20 World Cup, co-hosted by India and Sri Lanka, concluded on:",
+                    options: [
+                        "15 March 2026",
+                        "8 March 2026",
+                        "28 February 2026",
+                        "20 March 2026",
+                    ],
+                    correctAnswer: 1,
+                    explanation: "The intended answer is 8 March 2026.",
+                },
+                {
+                    question:
+                        "Q13. General Knowledge & Current Affairs\nIn January 2026, the Government of India launched twin credit support measures primarily for:",
+                    options: [
+                        "Farmers facing agrarian distress",
+                        "Digital startups only",
+                        "Defence manufacturing units",
+                        "MSME exporters under Market Access Support (MAS)",
+                    ],
+                    correctAnswer: 3,
+                    explanation:
+                        "The intended answer is MSME exporters under Market Access Support.",
+                },
+                {
+                    question:
+                        "Q14. General Knowledge & Current Affairs\nThe Supreme Court in Nawang v. Bahadur (2025) reaffirmed that the Hindu Succession Act, 1956, does not apply to:",
+                    options: [
+                        "Members of Scheduled Tribes",
+                        "Buddhists",
+                        "Jains",
+                        "Sikhs residing in urban areas",
+                    ],
+                    correctAnswer: 0,
+                    explanation:
+                        "HSA is inapplicable to members of Scheduled Tribes unless specifically extended by notification.",
+                },
+                {
+                    question:
+                        "Q15. General Knowledge & Current Affairs\nIn January 2026, Maharashtra's Deputy Chief Minister Ajit Pawar passed away. This event was widely covered in national media due to its impact on:",
+                    options: [
+                        "National defence policy",
+                        "International trade negotiations",
+                        "State politics in Maharashtra",
+                        "Environmental policy",
+                    ],
+                    correctAnswer: 2,
+                    explanation:
+                        "The intended answer is state politics in Maharashtra.",
+                },
+                {
+                    question:
+                        "Q16. Logical & Analytical Reasoning\nIf 'APPLE' is coded as 'BQQMF', how is 'BANANA' coded in the same pattern?",
+                    options: ["CCOBOB", "CBOBOB", "CBOBOC", "CCOBOC"],
+                    correctAnswer: 1,
+                    explanation:
+                        "Each letter is increased by one in the alphabet.",
+                },
+                {
+                    question:
+                        "Q17. Logical & Analytical Reasoning\nStatements: All lawyers are intelligent. Some intelligent people are judges. No judge is a doctor.\nConclusions: I. Some lawyers are judges. II. No lawyer is a doctor.",
+                    options: [
+                        "Only I follows",
+                        "Only II follows",
+                        "Both follow",
+                        "Neither follows",
+                    ],
+                    correctAnswer: 3,
+                    explanation:
+                        "Neither conclusion necessarily follows from the given statements.",
+                },
+                {
+                    question:
+                        "Q18. Logical & Analytical Reasoning\nFind the odd one out:",
+                    options: ["81", "64", "100", "144"],
+                    correctAnswer: 0,
+                    explanation:
+                        "81 is the square of an odd number, while 64, 100, and 144 are squares of even numbers.",
+                },
+                {
+                    question:
+                        "Q19. Logical & Analytical Reasoning\nIn a family of 8 members, A is father of B. C is brother of B. D is mother of C. E is sister of D. F is son of E. G is wife of F. H is daughter of G. How is H related to A?",
+                    options: ["Daughter", "Granddaughter", "Niece", "Sister"],
+                    correctAnswer: 1,
+                    explanation:
+                        "H is the daughter of F, and F is connected through E and D to A's family line, so the intended answer is granddaughter.",
+                },
+                {
+                    question:
+                        "Q20. English (Vocabulary)\nChoose the word most nearly opposite in meaning to 'EPHEMERAL':",
+                    options: ["Transient", "Fleeting", "Eternal", "Momentary"],
+                    correctAnswer: 2,
+                    explanation:
+                        "Ephemeral means short-lived; eternal means lasting forever.",
+                },
+                {
+                    question:
+                        "Q21. English (Grammar)\nIdentify the part containing grammatical error:\nThe committee (A) / have decided (B) / to postpone the meeting (C) / till next month (D).",
+                    options: ["A", "C", "D", "B"],
+                    correctAnswer: 3,
+                    explanation:
+                        "Committee is treated as singular here, so 'has decided' is the correct form.",
+                },
+                {
+                    question:
+                        "Q22. English (Reading Comprehension)\nPassage: The recent GDP revision reflects India's commitment to data-driven policymaking. By updating the base year and incorporating new sources, the government aims to present a more accurate picture of economic growth amid global uncertainties.\nAccording to the passage, the primary purpose of the GDP revision is to:",
+                    options: [
+                        "Present a more accurate economic picture",
+                        "Increase tax rates",
+                        "Reduce government spending",
+                        "Focus only on agriculture",
+                    ],
+                    correctAnswer: 0,
+                    explanation:
+                        "The passage explicitly says the revision aims to present a more accurate picture of economic growth.",
+                },
+                {
+                    question:
+                        "Q23. English (Vocabulary)\nChoose the synonym of 'RESILIENT':",
+                    options: ["Fragile", "Flexible", "Rigid", "Brittle"],
+                    correctAnswer: 1,
+                    explanation:
+                        "Resilient means able to recover quickly; flexible best matches that sense here.",
+                },
+                {
+                    question:
+                        "Q24. Basic Mathematics (5-year LLB level)\nA shopkeeper sells an article at a 20% profit. If the cost price is increased by 10% and selling price remains the same, what is the new profit percentage?",
+                    options: ["8%", "10%", "12%", "9.09%"],
+                    correctAnswer: 3,
+                    explanation:
+                        "Assume cost price is 100 and selling price is 120. New cost price is 110, so profit is 10 and profit percentage is 10/110 x 100 = 9.09%.",
+                },
+                {
+                    question:
+                        "Q25. Basic Mathematics (5-year LLB level)\nIn a class of 60 students, 45% are girls. If 20% of boys and 30% of girls failed in an exam, how many students passed?",
+                    options: ["42", "48", "45", "50"],
+                    correctAnswer: 2,
+                    explanation:
+                        "Using the figures exactly gives 45.3 students, which is inconsistent for a headcount; among the provided options, 45 is the closest intended answer.",
+                },
+            ];
+
+            const QUIZ_DURATION_SECONDS = 120 * 60;
+            const WARNING_THRESHOLD_SECONDS = 10 * 60;
+            const CORRECT_FLASH_COUNT = 3;
+            const CORRECT_FLASH_VISIBLE_MS = 360;
+            const CORRECT_FLASH_HIDDEN_MS = 220;
+            const CORRECT_FLASH_IMAGE_PATH = "1000100578.jpg";
+
+            const screens = {
+                landing: document.getElementById("landing-screen"),
+                quiz: document.getElementById("quiz-screen"),
+                result: document.getElementById("result-screen"),
+            };
+
+            const elements = {
+                startBtn: document.getElementById("start-btn"),
+                restartFromLandingBtn: document.getElementById(
+                    "restart-from-landing-btn",
+                ),
+                restartBtn: document.getElementById("restart-btn"),
+                restartResultBtn: document.getElementById("restart-result-btn"),
+                submitBtn: document.getElementById("submit-btn"),
+                prevBtn: document.getElementById("prev-btn"),
+                nextBtn: document.getElementById("next-btn"),
+                timer: document.getElementById("timer"),
+                warningBanner: document.getElementById("warning-banner"),
+                progressLabel: document.getElementById("progress-label"),
+                progressFill: document.getElementById("progress-fill"),
+                questionBadge: document.getElementById("question-badge"),
+                questionText: document.getElementById("question-text"),
+                beeLayer: document.getElementById("bee-layer"),
+                correctFlashOverlay: document.getElementById(
+                    "correct-flash-overlay",
+                ),
+                correctFlashImage: document.getElementById(
+                    "correct-flash-image",
+                ),
+                optionsContainer: document.getElementById("options-container"),
+                feedbackPanel: document.getElementById("feedback-panel"),
+                feedbackStatus: document.getElementById("feedback-status"),
+                feedbackCorrect: document.getElementById("feedback-correct"),
+                feedbackExplanation: document.getElementById(
+                    "feedback-explanation",
+                ),
+                correctCount: document.getElementById("correct-count"),
+                wrongCount: document.getElementById("wrong-count"),
+                resultScore: document.getElementById("result-score"),
+                resultWrong: document.getElementById("result-wrong"),
+                resultPercentage: document.getElementById("result-percentage"),
+                analysisList: document.getElementById("analysis-list"),
+                attemptedCount: document.getElementById("attempted-count"),
+                unattemptedCount: document.getElementById("unattempted-count"),
+                accuracyRate: document.getElementById("accuracy-rate"),
+            };
+
+            const state = {
+                currentQuestionIndex: 0,
+                selectedAnswers: [],
+                correctAnswers: 0,
+                wrongAnswers: 0,
+                timeRemaining: QUIZ_DURATION_SECONDS,
+                timerId: null,
+                hasStarted: false,
+                hasSubmitted: false,
+                warningShown: false,
+                correctFlashTimeouts: [],
+            };
+
+            function showScreen(name) {
+                Object.values(screens).forEach((screen) =>
+                    screen.classList.remove("active"),
+                );
+                screens[name].classList.add("active");
+                document.body.classList.toggle("quiz-open", name === "quiz");
+            }
+
+            function formatTime(totalSeconds) {
+                const hours = String(Math.floor(totalSeconds / 3600)).padStart(
+                    2,
+                    "0",
+                );
+                const minutes = String(
+                    Math.floor((totalSeconds % 3600) / 60),
+                ).padStart(2, "0");
+                const seconds = String(totalSeconds % 60).padStart(2, "0");
+                return `${hours}:${minutes}:${seconds}`;
+            }
+
+            function updateTimerDisplay() {
+                elements.timer.textContent = formatTime(state.timeRemaining);
+                const isWarning =
+                    state.timeRemaining <= WARNING_THRESHOLD_SECONDS;
+                elements.timer.classList.toggle("warning", isWarning);
+                elements.warningBanner.classList.toggle(
+                    "active",
+                    isWarning && state.hasStarted && !state.hasSubmitted,
+                );
+            }
+
+            function startTimer() {
+                clearInterval(state.timerId);
+                state.timerId = setInterval(() => {
+                    if (state.timeRemaining <= 0) {
+                        clearInterval(state.timerId);
+                        submitQuiz(true);
+                        return;
+                    }
+
+                    state.timeRemaining -= 1;
+                    updateTimerDisplay();
+                }, 1000);
+            }
+
+            function updateScoreboard() {
+                elements.correctCount.textContent = state.correctAnswers;
+                elements.wrongCount.textContent = state.wrongAnswers;
+            }
+
+            function updateProgress() {
+                const totalQuestions = questions.length;
+                const current = state.currentQuestionIndex + 1;
+                elements.progressLabel.textContent = `Question ${current} of ${totalQuestions}`;
+                elements.questionBadge.textContent = `Question ${current}`;
+                elements.progressFill.style.width = `${(current / totalQuestions) * 100}%`;
+            }
+
+            function renderFeedback(question, selectedAnswer) {
+                if (selectedAnswer === null || selectedAnswer === undefined) {
+                    elements.feedbackPanel.classList.remove("active");
+                    return;
+                }
+
+                const isCorrect = selectedAnswer === question.correctAnswer;
+                elements.feedbackStatus.textContent = isCorrect
+                    ? "Correct answer selected."
+                    : "Incorrect answer selected.";
+                elements.feedbackStatus.className = `feedback-status ${isCorrect ? "correct-text" : "wrong-text"}`;
+                elements.feedbackCorrect.textContent = `Correct answer: ${question.options[question.correctAnswer]}`;
+                elements.feedbackExplanation.textContent = `Explanation: ${question.explanation}`;
+                elements.feedbackPanel.classList.add("active");
+            }
+
+            function getQuestionCategory(questionText) {
+                const [headline] = questionText.split("\n");
+                const match = headline.match(/Q\d+\.\s*(.+)$/);
+                return match ? match[1].trim() : "General";
+            }
+
+            function clearCorrectFlashAnimation() {
+                state.correctFlashTimeouts.forEach((timeoutId) =>
+                    clearTimeout(timeoutId),
+                );
+                state.correctFlashTimeouts = [];
+                elements.correctFlashOverlay.classList.remove(
+                    "active",
+                    "is-visible",
+                );
+                elements.correctFlashOverlay.setAttribute(
+                    "aria-hidden",
+                    "true",
+                );
+            }
+
+            function playCorrectFlashAnimation() {
+                clearCorrectFlashAnimation();
+                elements.correctFlashImage.src = CORRECT_FLASH_IMAGE_PATH;
+                elements.correctFlashOverlay.classList.add("active");
+                elements.correctFlashOverlay.setAttribute(
+                    "aria-hidden",
+                    "false",
+                );
+
+                let delay = 0;
+
+                for (
+                    let flashIndex = 0;
+                    flashIndex < CORRECT_FLASH_COUNT;
+                    flashIndex += 1
+                ) {
+                    state.correctFlashTimeouts.push(
+                        window.setTimeout(() => {
+                            elements.correctFlashOverlay.classList.add(
+                                "is-visible",
+                            );
+                        }, delay),
+                    );
+
+                    delay += CORRECT_FLASH_VISIBLE_MS;
+
+                    state.correctFlashTimeouts.push(
+                        window.setTimeout(() => {
+                            elements.correctFlashOverlay.classList.remove(
+                                "is-visible",
+                            );
+                        }, delay),
+                    );
+
+                    if (flashIndex < CORRECT_FLASH_COUNT - 1) {
+                        delay += CORRECT_FLASH_HIDDEN_MS;
+                    }
+                }
+
+                state.correctFlashTimeouts.push(
+                    window.setTimeout(() => {
+                        elements.correctFlashOverlay.classList.remove("active");
+                        elements.correctFlashOverlay.setAttribute(
+                            "aria-hidden",
+                            "true",
+                        );
+                        state.correctFlashTimeouts = [];
+                    }, delay),
+                );
+            }
+
+            function celebrateCorrectAnswer() {
+                playCorrectFlashAnimation();
+                elements.beeLayer.innerHTML = "";
+
+                for (let index = 0; index < 18; index += 1) {
+                    const bee = document.createElement("span");
+                    bee.className = "bee";
+                    bee.style.left = `${4 + ((index * 5.3) % 88)}%`;
+                    bee.style.top = `${58 + (index % 6) * 6}%`;
+                    bee.style.setProperty(
+                        "--drift-x",
+                        `${(index % 2 === 0 ? 1 : -1) * (120 + index * 18)}px`,
+                    );
+                    bee.style.setProperty(
+                        "--drift-y",
+                        `${-220 - (index % 5) * 55}px`,
+                    );
+                    bee.style.animationDelay = `${index * 0.08}s`;
+                    bee.style.transform = `scale(${0.9 + (index % 4) * 0.08})`;
+                    elements.beeLayer.appendChild(bee);
+                }
+
+                window.setTimeout(() => {
+                    elements.beeLayer.innerHTML = "";
+                }, 3600);
+            }
+
+            function renderQuestion() {
+                const question = questions[state.currentQuestionIndex];
+                const selectedAnswer =
+                    state.selectedAnswers[state.currentQuestionIndex];
+
+                updateProgress();
+                elements.questionText.textContent = question.question;
+                elements.optionsContainer.innerHTML = "";
+
+                question.options.forEach((option, index) => {
+                    const button = document.createElement("button");
+                    button.className = "option-btn";
+                    button.type = "button";
+                    button.textContent = option;
+                    button.dataset.letter = String.fromCharCode(65 + index);
+
+                    if (selectedAnswer !== undefined) {
+                        button.disabled = true;
+
+                        if (index === selectedAnswer) {
+                            button.classList.add("selected");
+                            if (selectedAnswer === question.correctAnswer) {
+                                button.classList.add("correct");
+                            } else {
+                                button.classList.add("wrong");
+                            }
+                        }
+
+                        if (index === question.correctAnswer) {
+                            button.classList.add("correct");
+                        }
+                    } else {
+                        button.addEventListener("click", () =>
+                            handleAnswerSelection(index),
+                        );
+                    }
+
+                    elements.optionsContainer.appendChild(button);
+                });
+
+                renderFeedback(question, selectedAnswer);
+                elements.prevBtn.disabled = state.currentQuestionIndex === 0;
+                elements.nextBtn.disabled =
+                    state.currentQuestionIndex === questions.length - 1;
+            }
+
+            function handleAnswerSelection(selectedIndex) {
+                const currentQuestion = questions[state.currentQuestionIndex];
+
+                if (
+                    state.selectedAnswers[state.currentQuestionIndex] !==
+                        undefined ||
+                    state.hasSubmitted
+                ) {
+                    return;
+                }
+
+                state.selectedAnswers[state.currentQuestionIndex] =
+                    selectedIndex;
+
+                if (selectedIndex === currentQuestion.correctAnswer) {
+                    state.correctAnswers += 1;
+                    celebrateCorrectAnswer();
+                } else {
+                    state.wrongAnswers += 1;
+                }
+
+                updateScoreboard();
+                renderQuestion();
+            }
+
+            function resetState() {
+                clearInterval(state.timerId);
+                state.currentQuestionIndex = 0;
+                state.selectedAnswers = [];
+                state.correctAnswers = 0;
+                state.wrongAnswers = 0;
+                state.timeRemaining = QUIZ_DURATION_SECONDS;
+                state.timerId = null;
+                state.hasStarted = false;
+                state.hasSubmitted = false;
+                state.warningShown = false;
+                elements.beeLayer.innerHTML = "";
+                clearCorrectFlashAnimation();
+                updateTimerDisplay();
+                updateScoreboard();
+            }
+
+            function startQuiz() {
+                resetState();
+                state.hasStarted = true;
+                showScreen("quiz");
+                renderQuestion();
+                startTimer();
+            }
+
+            function submitQuiz(triggeredByTimer = false) {
+                if (state.hasSubmitted) {
+                    return;
+                }
+
+                clearInterval(state.timerId);
+                state.hasSubmitted = true;
+
+                const totalQuestions = questions.length;
+                const attempted = state.selectedAnswers.filter(
+                    (answer) => answer !== undefined,
+                ).length;
+                const unattempted = totalQuestions - attempted;
+                const percentage =
+                    totalQuestions === 0
+                        ? 0
+                        : Math.round(
+                              (state.correctAnswers / totalQuestions) * 100,
+                          );
+                const accuracy =
+                    attempted === 0
+                        ? 0
+                        : Math.round((state.correctAnswers / attempted) * 100);
+
+                const sectionStats = questions.reduce(
+                    (accumulator, question, index) => {
+                        const category = getQuestionCategory(question.question);
+
+                        if (!accumulator[category]) {
+                            accumulator[category] = {
+                                total: 0,
+                                correct: 0,
+                                wrong: 0,
+                            };
+                        }
+
+                        accumulator[category].total += 1;
+
+                        const selected = state.selectedAnswers[index];
+                        if (selected !== undefined) {
+                            if (selected === question.correctAnswer) {
+                                accumulator[category].correct += 1;
+                            } else {
+                                accumulator[category].wrong += 1;
+                            }
+                        }
+
+                        return accumulator;
+                    },
+                    {},
+                );
+
+                elements.resultScore.textContent = state.correctAnswers;
+                elements.resultWrong.textContent = state.wrongAnswers;
+                elements.resultPercentage.textContent = `${percentage}%`;
+                elements.attemptedCount.textContent = attempted;
+                elements.unattemptedCount.textContent = unattempted;
+                elements.accuracyRate.textContent = `${accuracy}%`;
+                elements.analysisList.innerHTML = "";
+
+                Object.entries(sectionStats).forEach(([category, stats]) => {
+                    const sectionPercent =
+                        stats.total === 0
+                            ? 0
+                            : Math.round((stats.correct / stats.total) * 100);
+                    const row = document.createElement("div");
+                    row.className = "analysis-row";
+                    row.innerHTML = `
+                        <div class="analysis-head">
+                            <span>${category}</span>
+                            <span>${stats.correct}/${stats.total} correct</span>
+                        </div>
+                        <div class="mini-bar">
+                            <div class="mini-bar-fill" style="width: ${sectionPercent}%"></div>
+                        </div>
+                        <div class="muted">Wrong: ${stats.wrong} | Accuracy: ${sectionPercent}%</div>
+                    `;
+                    elements.analysisList.appendChild(row);
+                });
+
+                if (triggeredByTimer) {
+                    elements.resultPercentage.textContent = `${percentage}%`;
+                }
+
+                showScreen("result");
+            }
+
+            elements.startBtn.addEventListener("click", startQuiz);
+            elements.restartFromLandingBtn.addEventListener("click", () => {
+                resetState();
+                showScreen("landing");
+            });
+            elements.restartBtn.addEventListener("click", startQuiz);
+            elements.restartResultBtn.addEventListener("click", startQuiz);
+            elements.submitBtn.addEventListener("click", () =>
+                submitQuiz(false),
+            );
+            elements.prevBtn.addEventListener("click", () => {
+                if (state.currentQuestionIndex > 0) {
+                    elements.beeLayer.innerHTML = "";
+                    state.currentQuestionIndex -= 1;
+                    renderQuestion();
+                }
+            });
+            elements.nextBtn.addEventListener("click", () => {
+                if (state.currentQuestionIndex < questions.length - 1) {
+                    elements.beeLayer.innerHTML = "";
+                    state.currentQuestionIndex += 1;
+                    renderQuestion();
+                }
+            });
+
+            resetState();
+        </script>
+    </body>
+</html>
